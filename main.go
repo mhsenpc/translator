@@ -22,23 +22,29 @@ func convertSubtitlesToJson(subtitles []SubtitleEntry) []byte {
 	jsonArray := []map[string]string{}
 	for _, subtitle := range subtitles {
 		jsonArray = append(jsonArray, map[string]string{
-			"index": strconv.Itoa(subtitle.Index),
-			"text":  subtitle.Text,
+			"i":    strconv.Itoa(subtitle.Index),
+			"text": subtitle.Text,
 		})
 	}
 	json, _ := json.Marshal(jsonArray)
 	return json
 }
 
-func processBatch(subtitles []SubtitleEntry, wg *sync.WaitGroup) []SubtitleEntry {
+func sendJsonToGemini(json []byte) []byte {
+	// send json to gemini
+	return json
+}
+
+func translateBatch(subtitles []SubtitleEntry, wg *sync.WaitGroup) []SubtitleEntry {
 	if len(subtitles) == 0 {
 		defer wg.Done() // Notify the WaitGroup once the function is done
 		return []SubtitleEntry{}
 	}
 
 	json := convertSubtitlesToJson(subtitles)
+	var translatedJson = sendJsonToGemini(json)
 	// write json to a.txt
-	os.WriteFile("a.txt", json, 0644)
+	os.WriteFile("a.txt", translatedJson, 0644)
 
 	defer wg.Done() // Notify the WaitGroup once the function is done
 	return subtitles
@@ -123,7 +129,7 @@ func main() {
 		}
 		batch := subtitles[i:end]
 		wg.Add(1)
-		go processBatch(batch, &wg)
+		go translateBatch(batch, &wg)
 	}
 
 	wg.Wait() // Wait for all goroutines to finish
