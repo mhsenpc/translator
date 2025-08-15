@@ -54,7 +54,7 @@ This Go application translates subtitle files (.srt) using Google's Gemini AI AP
 
 - **Batch Size**: Currently set to 10 subtitles per batch
 - **API Endpoint**: Uses Gemini Pro model (`gemini-pro`)
-- **Language**: Translates to English (modify the prompt in `sendJsonToGemini` function to change target language)
+- **Language**: Translates to Persian (modify the prompt in `SendNumberedFormatToGemini` function to change target language)
 
 ## File Structure
 
@@ -75,3 +75,5 @@ The application includes comprehensive error handling:
 - The application uses goroutines for concurrent processing
 - API rate limits may apply depending on your Gemini API plan
 - Large subtitle files are processed in batches to manage memory and API usage
+
+
